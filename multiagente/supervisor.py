@@ -32,7 +32,7 @@ from multiagente.agentes import (AGENTE_CONSULTAS, AGENTE_INCIDENCIAS, AGENTE_RE
 from multiagente.estado import (ESTADO_INICIAL_DEL_TURNO, Clasificacion, DecisionIncidencia,
                                 EstadoMultiagente)
 
-TIEMPO_MAXIMO_S = 180  # decisión I6: para todo el grafo, por consulta
+from config_llm import TIEMPO_MULTIAGENTE_S as TIEMPO_MAXIMO_S
 AGENTE_SUPERVISOR = "supervisor"
 HERRAMIENTA_PREPARAR = "preparar_registro_pago"
 

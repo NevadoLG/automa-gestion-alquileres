@@ -127,3 +127,7 @@ def ejecutar_n8n_demo(flujo: _N8nLiteral["e2", "e3"], datos: DemoPago):
         raise _N8nException(502, "n8n no devolvio una respuesta JSON valida.")
     return {"modo": "DEMO: sin escrituras", "workflow": flujo.upper(),
             "http_n8n": status, "resultado": result}
+
+# ALQUIGEST OPERATIONS V2
+from operaciones_api import router as operaciones_router
+app.include_router(operaciones_router)

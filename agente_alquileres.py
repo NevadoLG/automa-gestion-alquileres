@@ -42,20 +42,19 @@ from reglas_pago import ZONA_LIMA
 
 BASE = Path(__file__).resolve().parent
 load_dotenv(BASE / ".env")
+import config_llm as llm_config
 
 # Los modelos Gemini 3.x usan valores de muestreo fijos e ignoran temperature=0.
 # Se mantiene temperature=0 (diap. 24) y se silencia el aviso repetido.
 warnings.filterwarnings("ignore", message=".*fixed sampling defaults.*")
 
 # --------------------------------------------------------------------------- límites
-MAX_LLAMADAS_MODELO = 8        # por consulta
-MAX_LLAMADAS_HERRAMIENTAS = 8  # por consulta
-MAX_PASOS_GRAFO = 80           # respaldo de LangGraph (cada vuelta usa varios pasos internos)
-TIEMPO_MAXIMO_S = 120          # por consulta
-# Por llamada al modelo: falla rápido para que el respaldo alcance a responder.
-# (Por defecto la librería de Gemini reintenta 6 veces sin límite de tiempo.)
-REINTENTOS_MODELO = 1
-TIEMPO_LLAMADA_MODELO_S = 40
+MAX_LLAMADAS_MODELO = llm_config.MAX_LLAMADAS_MODELO
+MAX_LLAMADAS_HERRAMIENTAS = llm_config.MAX_LLAMADAS_HERRAMIENTAS
+MAX_PASOS_GRAFO = llm_config.MAX_PASOS_GRAFO
+TIEMPO_MAXIMO_S = llm_config.TIEMPO_MAXIMO_S
+REINTENTOS_MODELO = llm_config.REINTENTOS_MODELO
+TIEMPO_LLAMADA_MODELO_S = llm_config.TIEMPO_LLAMADA_MODELO_S
 ARCHIVO_ESCALAMIENTOS = BASE / "escalamientos.jsonl"
 HERRAMIENTA_CON_EFECTO = "confirmar_registro_pago"
 
@@ -278,13 +277,13 @@ def mostrar_traza(mensajes: list) -> None:
 
 
 def _iniciar(nombre: str):
-    return init_chat_model(nombre, temperature=0, max_retries=REINTENTOS_MODELO,
+    return init_chat_model(nombre, temperature=llm_config.TEMPERATURA, max_retries=REINTENTOS_MODELO,
                            timeout=TIEMPO_LLAMADA_MODELO_S)
 
 
 def crear_modelo():
-    nombre = os.getenv("MODELO", "google_genai:gemini-3.5-flash-lite")
-    respaldo = os.getenv("MODELO_RESPALDO")
+    nombre = llm_config.MODELO
+    respaldo = llm_config.MODELO_RESPALDO
     return _iniciar(nombre), (_iniciar(respaldo) if respaldo else None), nombre
 
 

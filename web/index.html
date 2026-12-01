@@ -22,12 +22,15 @@
             <a href="#inicio" class="active">Panel principal</a>
             <a href="#asistente">Asistente inteligente</a>
             <a href="#arquitectura">Arquitectura</a>
-            <a href="#pagos-n8n">Pagos e incidencias · n8n</a>
-        </nav>
+            <a href="#pagos-n8n">Laboratorio · n8n</a>
+        <a href="#operaciones">Cartera y movimientos</a>
+<a href="#validacion">Validación de pagos</a>
+<a href="#configuracion">Configuración de agentes</a>
+</nav>
 
         <div class="environment">
             <span class="env-dot"></span>
-            Entorno local activo
+            Entorno local · acceso autorizado
         </div>
     </aside>
 
@@ -139,7 +142,7 @@
         <!-- ALQUIGEST N8N DEMO -->
         <section class="panel glass-panel n8n-panel" id="pagos-n8n">
             <div class="section-header"><div><p class="eyebrow">AUTOMATIZACIÓN · N8N</p>
-                <h2>Centro de pagos e incidencias</h2>
+                <h2>Laboratorio de automatización</h2>
                 <p>Ejecuta los workflows E2 y E3 desde AlquiGest AI.</p></div>
                 <div class="chip">DEMO · SIN ESCRITURAS</div></div>
             <div class="n8n-modules">
@@ -162,7 +165,36 @@
             <pre id="n8n-result" aria-live="polite">Sin ejecuciones en esta sesión.</pre>
         </section>
 
-        <footer>
+        <section class="panel glass-panel work-panel" id="operaciones">
+  <div class="section-header"><div><p class="eyebrow">OPERACIONES / SUPABASE</p><h2>Cartera y movimientos</h2><p>Consulta los registros de la base de datos configurada.</p></div><div class="chip">Solo lectura</div></div>
+  <div class="ops-grid">
+    <article class="ops-card"><h3>Cargos pendientes</h3><form id="ops-cargos"><input name="unidad" aria-label="Unidad" placeholder="Unidad (DEP-101)" pattern="[A-Za-z0-9-]+" maxlength="40" required><button>Consultar</button></form></article>
+    <article class="ops-card"><h3>Buscar pago por referencia</h3><form id="ops-pagos"><input name="referencia" aria-label="Referencia de pago" placeholder="Referencia de operación" maxlength="80" required><button>Buscar</button></form></article>
+  </div>
+  <div id="ops-summary" class="ops-summary" aria-live="polite">Selecciona una unidad o busca una referencia.</div><div id="ops-table" class="ops-table"></div>
+</section>
+<section class="panel glass-panel work-panel" id="validacion">
+  <div class="section-header"><div><p class="eyebrow">CONTROL DE COBRANZA</p><h2>Validar un pago</h2><p>Contrasta los datos ingresados con el cargo real y verifica duplicados. No registra el pago.</p></div><div class="chip">Prevalidación</div></div>
+  <form id="ops-validar" class="payment-grid">
+    <label>Código de cargo<input name="cargo_id" maxlength="80" required placeholder="ALQ-202609-DEP-101"></label>
+    <label>Unidad<input name="unidad_id" maxlength="40" required placeholder="DEP-101"></label>
+    <label>Concepto<select name="concepto"><option>alquiler</option><option>agua</option><option>luz</option><option>garantia</option><option>ajuste</option></select></label>
+    <label>Periodo<input name="periodo" type="month" required></label>
+    <label>Monto (S/)<input name="monto_pagado" type="number" min="0.01" step="0.01" required></label>
+    <label>Medio<select name="medio_pago"><option>yape</option><option>plin</option><option>banco</option><option>efectivo</option><option>otro</option></select></label>
+    <label>Referencia<input name="referencia_pago" maxlength="80" required></label>
+    <label>Fecha del pago<input name="fecha_pago" type="date" required></label>
+    <button>Verificar pago</button>
+  </form>
+  <div id="ops-validation" class="ops-summary" aria-live="polite">Resultado de validación pendiente.</div>
+</section>
+<section class="panel glass-panel work-panel" id="configuracion">
+  <div class="section-header"><div><p class="eyebrow">AGENT RUNTIME / LLM</p><h2>Configuración de agentes</h2><p>Valores efectivos del backend. No se muestran claves privadas.</p></div><button id="ops-refresh" type="button">Actualizar</button></div>
+  <div id="ops-config" class="config-grid" aria-live="polite"></div><div id="ops-agents" class="ops-grid"></div>
+  <p class="n8n-note">La configuración se versiona en Git. Los modelos se eligen en .env; los límites y permisos se aplican en el backend. Gemini 3.x puede ignorar la temperatura solicitada. El respaldo configurado no implica que se haya utilizado en una ejecución.</p>
+</section>
+
+<footer>
             Proyecto integrador · Automatización Inteligente de Procesos · AlquiGest AI
         </footer>
     </main>
