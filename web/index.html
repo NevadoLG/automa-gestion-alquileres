@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,81 +8,115 @@
 </head>
 <body>
 
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+
     <aside class="sidebar">
-        <h2>AlquiGest<span> AI</span></h2>
-        <p class="subtitle">Gestión inteligente de alquileres</p>
+        <div>
+            <h2>AlquiGest <span>AI</span></h2>
+            <p class="subtitle">Gestión inteligente de alquileres</p>
+        </div>
 
         <nav>
-            <a href="#inicio">Panel principal</a>
+            <a href="#inicio" class="active">Panel principal</a>
             <a href="#asistente">Asistente inteligente</a>
             <a href="#arquitectura">Arquitectura</a>
         </nav>
 
         <div class="environment">
-            Entorno de ejecución local
+            <span class="env-dot"></span>
+            Entorno local activo
         </div>
     </aside>
 
     <main>
-        <header id="inicio">
+        <header id="inicio" class="hero">
             <div>
+                <p class="eyebrow">AUTOMATIZACIÓN INTELIGENTE</p>
                 <h1>Panel de gestión de alquileres</h1>
-                <p>Automatización inteligente de procesos</p>
+                <p class="hero-text">
+                    Plataforma de consulta y monitoreo para procesos de cobranza,
+                    validación y gestión inteligente de incidencias de pago.
+                </p>
             </div>
-            <span id="status">Verificando conexión...</span>
+
+            <div class="hero-status">
+                <span id="status">Verificando conexión...</span>
+            </div>
         </header>
 
         <section class="metrics">
-            <article>
+            <article class="metric-card">
                 <p>Agentes especializados</p>
                 <h2>3</h2>
+                <span>Consultas · Registro · Incidencias</span>
             </article>
-            <article>
+
+            <article class="metric-card">
                 <p>Herramientas MCP</p>
                 <h2>5</h2>
+                <span>Integración con servidor de alquileres</span>
             </article>
-            <article>
-                <p>Pruebas superadas previamente</p>
+
+            <article class="metric-card">
+                <p>Pruebas superadas</p>
                 <h2>20</h2>
+                <span>Validación local del sistema</span>
             </article>
-            <article>
+
+            <article class="metric-card">
                 <p>Infraestructura</p>
                 <h2>Local</h2>
+                <span>FastAPI · LangGraph · Supabase</span>
             </article>
         </section>
 
-        <section class="panel" id="asistente">
-            <h2>Asistente inteligente de cobranzas</h2>
-            <p>Consulta los cargos pendientes de una unidad.</p>
+        <section class="panel glass-panel" id="asistente">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">MÓDULO PRINCIPAL</p>
+                    <h2>Asistente inteligente de cobranzas</h2>
+                    <p>Consulta obligaciones pendientes de una unidad de alquiler en tiempo real.</p>
+                </div>
+                <div class="chip">IA + MCP</div>
+            </div>
 
             <div id="messages" class="messages">
                 <div class="message agent">
-                    Introduce el identificador de una unidad
-                    para consultar sus obligaciones pendientes.
+                    Bienvenido. Ingresa el identificador de una unidad para consultar sus obligaciones pendientes.
                 </div>
             </div>
 
-            <form id="query-form">
-                <input
-                    id="unit"
-                    placeholder="Ejemplo: DEP-101"
-                    maxlength="40"
-                    pattern="[A-Za-z0-9-]+"
-                    required
-                >
+            <form id="query-form" class="query-form">
+                <div class="input-wrap">
+                    <label for="unit">Identificador de unidad</label>
+                    <input
+                        id="unit"
+                        placeholder="Ejemplo: DEP-101"
+                        maxlength="40"
+                        pattern="[A-Za-z0-9-]+"
+                        required
+                    >
+                </div>
                 <button id="send" type="submit">
                     Consultar deuda
                 </button>
             </form>
 
-            <p id="execution-info"></p>
+            <p id="execution-info" class="execution-info"></p>
         </section>
 
-        <section class="panel" id="arquitectura">
-            <h2>Arquitectura del sistema</h2>
+        <section class="panel glass-panel" id="arquitectura">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">COMPONENTES</p>
+                    <h2>Arquitectura del sistema</h2>
+                </div>
+            </div>
 
             <div class="architecture">
-                <span>Interfaz web</span>
+                <span>Interfaz Web</span>
                 <b>→</b>
                 <span>FastAPI</span>
                 <b>→</b>
@@ -94,20 +127,15 @@
                 <span>Supabase</span>
             </div>
 
-            <p>
-                Gemini proporciona las capacidades de IA.
-                LangSmith registra las trazas cuando está
-                configurado y habilitado.
-            </p>
-
-            <p>
-                n8n ejecuta los workflows de automatización
-                e incidencias como componente independiente.
-            </p>
+            <div class="architecture-notes">
+                <p><strong>Gemini</strong> aporta la inteligencia del sistema para clasificación y respuesta.</p>
+                <p><strong>LangSmith</strong> registra trazas, ejecuciones y observabilidad del flujo.</p>
+                <p><strong>n8n</strong> permite automatizaciones e integración con procesos externos.</p>
+            </div>
         </section>
 
         <footer>
-            Proyecto integrador · Automatización Inteligente de Procesos
+            Proyecto integrador · Automatización Inteligente de Procesos · AlquiGest AI
         </footer>
     </main>
 
