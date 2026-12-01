@@ -1,27 +1,50 @@
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
 
 services:
   alquigest:
+    <<: *runtime
+    image: alquigest-ai:1.0
+    container_name: alquigest-ai
+    volumes:
+      - ./.env:/app/.env:ro
+    networks: [principal]
+
+  alquigest-b:
+    <<: *runtime
+    image: alquigest-ai-tenant-b:1.0
+    container_name: alquigest-ai-tenant-b
+    volumes:
+      - ./.env.tenant-b:/app/.env:ro
+    networks: [practica]
+
+  gateway:
     build:
       context: .
       dockerfile: Dockerfile
-
-    image: alquigest-ai:1.0
-    container_name: alquigest-ai
-
+    image: alquigest-ai-gateway:1.0
+    container_name: alquigest-gateway
+    command: ["python", "-m", "uvicorn", "tenant_gateway:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:
       - "127.0.0.1:8000:8000"
-
     volumes:
-      - ./.env:/app/.env:ro
-
+      - ./tenant_auth.json:/run/alquigest/tenants.json:ro
+    depends_on:
+      alquigest:
+        condition: service_healthy
+      alquigest-b:
+        condition: service_healthy
+    networks: [principal, practica]
     restart: unless-stopped
 
-    healthcheck:
-      test:
-        - CMD
-        - python
-        - -c
-        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"
-      interval: 30s
-      timeout: 5s
-      retries: 3
+networks:
+  principal: {}
+  practica: {}

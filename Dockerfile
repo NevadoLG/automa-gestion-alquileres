@@ -23,6 +23,7 @@ COPY reglas_pago.py .
 COPY supabase_rest.py .
 
 COPY multiagente/ ./multiagente/
+COPY tenant_gateway.py tenant_fixture.py ./
 COPY web/ ./web/
 
 EXPOSE 8000

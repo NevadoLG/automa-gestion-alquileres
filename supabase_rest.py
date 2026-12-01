@@ -35,6 +35,10 @@ class ClienteSupabase:
     ESPERA_S = 2.0
 
     def __init__(self, url: str, clave: str, transport: httpx.BaseTransport | None = None):
+        import os
+        if transport is None and os.getenv("ALQUIGEST_DATA_MODE") == "local":
+            from tenant_fixture import transporte_local
+            transport = transporte_local()
         headers = {"apikey": clave, "Content-Type": "application/json"}
         if clave.startswith("eyJ"):  # clave JWT antigua (service_role): también va en Authorization
             headers["Authorization"] = f"Bearer {clave}"

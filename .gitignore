@@ -25,3 +25,7 @@ escalamientos.jsonl
 e2.json
 e3.json
 n8n_demo/
+
+# Credenciales privadas multitenant
+.env.tenant-b
+tenant_auth.json
