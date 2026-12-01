@@ -1,3 +1,3 @@
-"""Prompts activos versionados; se conserva la implementación original S06."""
-from multiagente.prompts_v1 import (instruccion_supervisor, instruccion_consultas, instruccion_registro, instruccion_incidencias, contexto_incidencia)
-VERSION_PROMPTS = "1.0"
+"""Prompts activos v2. La versión anterior se conserva en prompts_v1.py."""
+from multiagente.prompts_v2 import (instruccion_supervisor, instruccion_consultas, instruccion_registro, instruccion_incidencias, contexto_incidencia, RESPUESTA_FUERA_DE_ALCANCE)
+VERSION_PROMPTS = "2.0"
