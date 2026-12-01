@@ -22,6 +22,7 @@
             <a href="#inicio" class="active">Panel principal</a>
             <a href="#asistente">Asistente inteligente</a>
             <a href="#arquitectura">Arquitectura</a>
+            <a href="#pagos-n8n">Pagos e incidencias · n8n</a>
         </nav>
 
         <div class="environment">
@@ -132,6 +133,33 @@
                 <p><strong>LangSmith</strong> registra trazas, ejecuciones y observabilidad del flujo.</p>
                 <p><strong>n8n</strong> permite automatizaciones e integración con procesos externos.</p>
             </div>
+        </section>
+
+        
+        <!-- ALQUIGEST N8N DEMO -->
+        <section class="panel glass-panel n8n-panel" id="pagos-n8n">
+            <div class="section-header"><div><p class="eyebrow">AUTOMATIZACIÓN · N8N</p>
+                <h2>Centro de pagos e incidencias</h2>
+                <p>Ejecuta los workflows E2 y E3 desde AlquiGest AI.</p></div>
+                <div class="chip">DEMO · SIN ESCRITURAS</div></div>
+            <div class="n8n-modules">
+                <article><small>01 / RPA</small><h3>E2 · Validar pago</h3>
+                    <p>Contrato, normalización, idempotencia y validación del cargo.</p>
+                    <button type="button" data-flujo="e2">Ejecutar E2 →</button></article>
+                <article><small>02 / AGENTES IA</small><h3>E3 · Gestionar incidencia</h3>
+                    <p>Reglas de pago y, ante inconsistencias, análisis con Gemini.</p>
+                    <button type="button" data-flujo="e3">Ejecutar E3 →</button></article>
+            </div>
+            <label for="n8n-scenario">Escenario de demostración</label>
+            <select id="n8n-scenario">
+                <option value="incidencia">Incidencia: unidad no coincide</option>
+                <option value="completo">Pago completo simulado · S/ 650</option>
+                <option value="parcial">Pago parcial simulado · S/ 100</option>
+                <option value="duplicado">Pago duplicado simulado</option>
+            </select>
+            <p class="n8n-note">Las copias DEMO utilizan datos ficticios. No modifican Supabase. El asistente de consultas mantiene su conexión original.</p>
+            <div id="n8n-meta" aria-live="polite">Selecciona un escenario y ejecuta un workflow.</div>
+            <pre id="n8n-result" aria-live="polite">Sin ejecuciones en esta sesión.</pre>
         </section>
 
         <footer>

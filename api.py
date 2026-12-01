@@ -91,3 +91,39 @@ async def consultar(datos: Consulta):
             status_code=500,
             detail="Error interno del sistema"
         )
+
+# --- ALQUIGEST N8N DEMO ---
+import json as _n8n_json
+import os as _n8n_os
+from pathlib import Path as _N8nPath
+from typing import Literal as _N8nLiteral
+from urllib.request import Request as _N8nRequest, urlopen as _n8n_open
+from urllib.error import HTTPError as _N8nHTTPError, URLError as _N8nURLError
+from fastapi import HTTPException as _N8nException
+from pydantic import BaseModel as _N8nBase
+
+class DemoPago(_N8nBase):
+    escenario: _N8nLiteral["completo", "parcial", "incidencia", "duplicado"]
+
+@app.post("/api/n8n/{flujo}")
+def ejecutar_n8n_demo(flujo: _N8nLiteral["e2", "e3"], datos: DemoPago):
+    base = _n8n_os.getenv("N8N_BASE_URL", "http://host.docker.internal:5678"
+        if _N8nPath("/.dockerenv").exists() else "http://127.0.0.1:5678")
+    url = base.rstrip("/") + "/webhook/alquigest-demo-" + flujo
+    req = _N8nRequest(url, data=_n8n_json.dumps({"escenario": datos.escenario}).encode("utf-8"),
+                       headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with _n8n_open(req, timeout=90) as r:
+            status, raw = r.status, r.read()
+    except _N8nHTTPError as e:
+        status, raw = e.code, e.read()
+        if status == 404:
+            raise _N8nException(502, "El workflow DEMO no esta publicado en n8n.")
+    except (_N8nURLError, TimeoutError, OSError):
+        raise _N8nException(502, "No se pudo contactar con n8n local.")
+    try:
+        result = _n8n_json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeError):
+        raise _N8nException(502, "n8n no devolvio una respuesta JSON valida.")
+    return {"modo": "DEMO: sin escrituras", "workflow": flujo.upper(),
+            "http_n8n": status, "resultado": result}

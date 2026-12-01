@@ -21,3 +21,7 @@ escalamientos.jsonl
 
 # Archivos comprimidos
 *.zip
+# Exportaciones locales de n8n
+e2.json
+e3.json
+n8n_demo/

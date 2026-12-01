@@ -86,3 +86,29 @@ form.addEventListener("submit", async (event) => {
 });
 
 checkHealth();
+
+// ALQUIGEST N8N DEMO
+(() => {
+    const buttons = document.querySelectorAll("[data-flujo]");
+    const result = document.getElementById("n8n-result");
+    const meta = document.getElementById("n8n-meta");
+    const scenario = document.getElementById("n8n-scenario");
+    buttons.forEach(button => button.addEventListener("click", async () => {
+        buttons.forEach(b => b.disabled = true); scenario.disabled = true;
+        const flow = button.dataset.flujo, start = performance.now();
+        meta.textContent = "Ejecutando " + flow.toUpperCase() + " en n8n...";
+        result.textContent = "Procesando escenario de demostración.";
+        try {
+            const r = await fetch("/api/n8n/" + flow, {
+                method:"POST", headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({escenario:scenario.value})
+            });
+            const data = await r.json();
+            if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Error de integración");
+            const seconds = ((performance.now()-start)/1000).toFixed(2);
+            meta.textContent = data.workflow + " · HTTP " + data.http_n8n + " · " + seconds + " s · DEMO";
+            result.textContent = JSON.stringify(data.resultado, null, 2);
+        } catch(e) { meta.textContent = "No se completó la ejecución"; result.textContent = e.message; }
+        finally { buttons.forEach(b => b.disabled = false); scenario.disabled = false; }
+    }));
+})();
