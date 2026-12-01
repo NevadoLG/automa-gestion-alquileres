@@ -1,5 +1,7 @@
 from uuid import uuid4
-
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -30,13 +32,17 @@ class Consulta(BaseModel):
     )
 
 
+WEB_DIR = Path(__file__).resolve().parent / "web"
+
+app.mount(
+    "/static",
+    StaticFiles(directory=WEB_DIR),
+    name="static"
+)
+
 @app.get("/")
 async def inicio():
-    return {
-        "sistema": "AlquiGest AI",
-        "estado": "Backend activo",
-        "version": "1.0.0"
-    }
+    return FileResponse(WEB_DIR / "index.html")
 
 
 @app.get("/api/health")

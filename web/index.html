@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlquiGest AI</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>AlquiGest<span> AI</span></h2>
+        <p class="subtitle">Gestión inteligente de alquileres</p>
+
+        <nav>
+            <a href="#inicio">Panel principal</a>
+            <a href="#asistente">Asistente inteligente</a>
+            <a href="#arquitectura">Arquitectura</a>
+        </nav>
+
+        <div class="environment">
+            Entorno de ejecución local
+        </div>
+    </aside>
+
+    <main>
+        <header id="inicio">
+            <div>
+                <h1>Panel de gestión de alquileres</h1>
+                <p>Automatización inteligente de procesos</p>
+            </div>
+            <span id="status">Verificando conexión...</span>
+        </header>
+
+        <section class="metrics">
+            <article>
+                <p>Agentes especializados</p>
+                <h2>3</h2>
+            </article>
+            <article>
+                <p>Herramientas MCP</p>
+                <h2>5</h2>
+            </article>
+            <article>
+                <p>Pruebas superadas previamente</p>
+                <h2>20</h2>
+            </article>
+            <article>
+                <p>Infraestructura</p>
+                <h2>Local</h2>
+            </article>
+        </section>
+
+        <section class="panel" id="asistente">
+            <h2>Asistente inteligente de cobranzas</h2>
+            <p>Consulta los cargos pendientes de una unidad.</p>
+
+            <div id="messages" class="messages">
+                <div class="message agent">
+                    Introduce el identificador de una unidad
+                    para consultar sus obligaciones pendientes.
+                </div>
+            </div>
+
+            <form id="query-form">
+                <input
+                    id="unit"
+                    placeholder="Ejemplo: DEP-101"
+                    maxlength="40"
+                    pattern="[A-Za-z0-9-]+"
+                    required
+                >
+                <button id="send" type="submit">
+                    Consultar deuda
+                </button>
+            </form>
+
+            <p id="execution-info"></p>
+        </section>
+
+        <section class="panel" id="arquitectura">
+            <h2>Arquitectura del sistema</h2>
+
+            <div class="architecture">
+                <span>Interfaz web</span>
+                <b>→</b>
+                <span>FastAPI</span>
+                <b>→</b>
+                <span>LangGraph</span>
+                <b>→</b>
+                <span>MCP</span>
+                <b>→</b>
+                <span>Supabase</span>
+            </div>
+
+            <p>
+                Gemini proporciona las capacidades de IA.
+                LangSmith registra las trazas cuando está
+                configurado y habilitado.
+            </p>
+
+            <p>
+                n8n ejecuta los workflows de automatización
+                e incidencias como componente independiente.
+            </p>
+        </section>
+
+        <footer>
+            Proyecto integrador · Automatización Inteligente de Procesos
+        </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
