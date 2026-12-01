@@ -1,0 +1,23 @@
+# Credenciales
+.env
+.env.*
+!.env.example
+env*.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Configuracion local
+.claude/
+.estado/
+.vscode/
+
+# Registros
+escalamientos.jsonl
+*.log
+
+# Archivos comprimidos
+*.zip
