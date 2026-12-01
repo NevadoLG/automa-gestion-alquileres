@@ -14,7 +14,8 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY api.py .
+COPY api.py chat_api.py ./
+COPY deep_api.py ./
 COPY config_llm.py operaciones_api.py ./
 COPY agente_alquileres.py .
 COPY servidor_alquileres.py .

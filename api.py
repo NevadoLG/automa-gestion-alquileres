@@ -42,6 +42,10 @@ app.mount(
 
 @app.get("/")
 async def inicio():
+    return FileResponse(WEB_DIR / "landing.html")
+
+@app.get("/app")
+async def panel_aplicacion():
     return FileResponse(WEB_DIR / "index.html")
 
 
@@ -131,3 +135,11 @@ def ejecutar_n8n_demo(flujo: _N8nLiteral["e2", "e3"], datos: DemoPago):
 # ALQUIGEST OPERATIONS V2
 from operaciones_api import router as operaciones_router
 app.include_router(operaciones_router)
+
+# ALQUIGEST CHAT V4
+from chat_api import router as chat_router
+app.include_router(chat_router)
+
+# ALQUIGEST DEEP HITL V5
+from deep_api import router as deep_router
+app.include_router(deep_router)

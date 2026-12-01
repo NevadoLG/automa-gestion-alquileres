@@ -3,96 +3,20 @@ window.alquiUnidad = value => {const v=String(value||'').trim().toUpperCase();re
 window.alquiHoy=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const d=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${d.year}-${d.month}-${d.day}`;};
 window.alquiError=value=>String(value).replaceAll('fecha_pago','La fecha del pago').replaceAll('cargo_id','El código del cargo').replaceAll('unidad_id','La unidad').replaceAll('monto_pagado','El monto pagado').replaceAll('referencia_pago','La referencia del pago').replaceAll('medio_pago','El medio de pago');
 
-const form = document.getElementById("query-form");
-const messages = document.getElementById("messages");
-const input = document.getElementById("unit");
-const button = document.getElementById("send");
-const status = document.getElementById("status");
-const info = document.getElementById("execution-info");
-
-async function checkHealth() {
-    try {
-        const response = await fetch("/api/health");
-
-        if (!response.ok) {
-            throw new Error("Backend no disponible");
-        }
-
-        status.textContent = "Backend conectado";
-        status.className = "online";
-    } catch {
-        status.textContent = "Backend desconectado";
-        status.className = "offline";
-    }
-}
-
-function addMessage(text, type) {
-    const message = document.createElement("div");
-    message.className = "message " + type;
-    message.textContent = text;
-    messages.appendChild(message);
-    messages.scrollTop = messages.scrollHeight;
-    return message;
-}
-
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const unit = window.alquiUnidad(input.value);
-
-    if (!unit) return;
-    input.value = "";
-
-    addMessage("¿Qué debe la unidad " + unit + "?", "user");
-
-    const loading = addMessage(
-        "Consultando al sistema multiagente...",
-        "agent"
-    );
-
-    button.disabled = true;
-    info.textContent = "";
-
-    const start = performance.now();
-
-    try {
-        const response = await fetch("/api/consulta", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                unidad_id: unit
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error("No se pudo completar la consulta.");
-        }
-
-        loading.textContent = data.respuesta;
-
-        const seconds = (
-            (performance.now() - start) / 1000
-        ).toFixed(2);
-
-        info.textContent =
-            "Ruta: " + (data.ruta || "No informada") +
-            " | Tiempo: " + seconds + " s";
-
-    } catch (error) {
-        loading.textContent =
-            "Error: " + error.message;
-    } finally {
-        button.disabled = false;
-        messages.scrollTop = messages.scrollHeight;
-    }
-});
-
-checkHealth();
-
+// ALQUIGEST CHAT V4
+(() => {
+ const form=document.getElementById('query-form'), input=document.getElementById('unit'), messages=document.getElementById('messages'), button=document.getElementById('send'), info=document.getElementById('execution-info'), status=document.getElementById('status'), fresh=document.getElementById('chat-new');
+ let thread=crypto.randomUUID(), busy=false;
+ const welcome='Hola, soy el asistente de AlquiGest AI. Puedo ayudarte a consultar cargos pendientes, revisar cuánto debe una unidad y buscar pagos por referencia.';
+ function add(text,type){const el=document.createElement('div');el.className='message '+type;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el;}
+ async function health(){try{const r=await fetch('/api/health');if(!r.ok)throw Error();status.textContent='Backend conectado';status.className='online';}catch{status.textContent='Backend desconectado';status.className='offline';}}
+ function locked(value){busy=value;button.disabled=value;fresh.disabled=value;document.querySelectorAll('[data-chat]').forEach(b=>b.disabled=value);}
+ fresh.addEventListener('click',()=>{if(busy)return;thread=crypto.randomUUID();messages.replaceChildren();add(welcome,'agent');input.value='';info.textContent='Nueva conversación';input.focus();});
+ document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;input.value=b.dataset.chat;form.requestSubmit();}));
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)form.requestSubmit();}});
+ form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const text=input.value.trim();if(!text)return;input.value='';add(text,'user');const pending=add('Consultando al asistente…','agent');locked(true);info.textContent='';const t=performance.now();try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:text,conversacion:thread})});const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'No se pudo completar la consulta.');pending.textContent=d.respuesta;const routes={consulta:'Consultas',registro:'Prevalidación / registro',incidencia:'Incidencias',fuera_de_alcance:'Fuera de alcance'};info.textContent=(d.completado===false?'Consulta no completada':routes[d.ruta]||'Asistente')+' · '+((performance.now()-t)/1000).toFixed(2)+' s';}catch(err){pending.textContent='No se pudo completar la consulta. '+err.message;}finally{locked(false);messages.scrollTop=messages.scrollHeight;input.focus();}});
+ health();
+})();
 
 // ALQUIGEST N8N DEMO
 (() => {
@@ -151,3 +75,16 @@ checkHealth();
 
 
 (() => {const date=document.querySelector('#ops-validar [name="fecha_pago"]');if(date){const today=window.alquiHoy();date.max=today;if(!date.value)date.value=today;} const form=document.getElementById('ops-validar');if(form)form.addEventListener('focusin',()=>{date.max=window.alquiHoy();});})();
+
+// ALQUIGEST DEEP HITL V5
+(() => {
+ const $=id=>document.getElementById(id), form=$('deep-form'); if(!form)return;
+ let revision=null, busy=false;
+ const result=$('deep-result'), state=$('deep-state'), report=$('deep-report'), actions=$('deep-actions'), feedback=$('deep-feedback'), input=$('deep-request'), run=$('deep-run'), yes=$('deep-approve'), no=$('deep-reject');
+ function lock(v){busy=v;run.disabled=v||!!revision;yes.disabled=v;no.disabled=v;}
+ async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'No se pudo completar la solicitud.');return d;}
+ form.addEventListener('submit',async e=>{e.preventDefault();if(busy||revision)return;const text=input.value.trim();if(!text)return;input.value='';lock(true);result.hidden=false;actions.hidden=true;report.textContent='';feedback.textContent='';state.textContent='Analizando la solicitud…';try{const d=await post('/api/deep/analizar',{mensaje:text});revision=d.revision_id;report.textContent=d.informe;state.textContent='Pendiente de revisión humana';feedback.textContent='Modelo: '+d.modelo;actions.hidden=false;}catch(err){state.textContent='No se completó el análisis';feedback.textContent=err.message;}finally{lock(false);}});
+ async function decide(decision){if(busy||!revision)return;lock(true);try{const d=await post('/api/deep/revisar',{revision_id:revision,decision});state.textContent=d.estado==='aprobado'?'Informe aprobado':'Informe rechazado';feedback.textContent=d.mensaje;actions.hidden=true;revision=null;}catch(err){state.textContent='No se pudo confirmar la revisión';feedback.textContent=err.message;actions.hidden=true;revision=null;}finally{lock(false);}}
+ yes.addEventListener('click',()=>decide('aprobar'));no.addEventListener('click',()=>decide('rechazar'));
+ fetch('/api/observabilidad').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{$('deep-tracing').textContent=(d.tracing_configurado?'Trazado configurado':'Trazado no configurado')+' · Proyecto: '+d.proyecto+' · verifica las ejecuciones en LangSmith.';}).catch(()=>{$('deep-tracing').textContent='No se pudo consultar la configuración.';});
+})();

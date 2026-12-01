@@ -27,6 +27,7 @@
 <a href="#validacion">Validación de pagos</a>
 <a href="#configuracion">Configuración de agentes</a>
 </nav>
+<a class="landing-return" href="/">← Volver a la página de inicio</a>
 
         <div class="environment">
             <span class="env-dot"></span>
@@ -78,40 +79,21 @@
 
         <section class="panel glass-panel" id="guia-inicio"><div class="section-header"><div><p class="eyebrow">GUÍA DE OPERACIONES</p><h2>¿Qué necesitas hacer?</h2><p>Gestiona cobros y consulta información desde un mismo lugar.</p></div></div><div class="ux-home-grid"><a class="ux-home-card" href="#asistente"><small>01 / CONSULTAS</small><strong>Consultar una deuda</strong><p>Pregunta al asistente por los cargos pendientes de un departamento.</p><span>Abrir asistente →</span></a><a class="ux-home-card" href="#operaciones"><small>02 / CARTERA</small><strong>Encontrar cargos o pagos</strong><p>Busca una unidad para conocer sus deudas o verifica una referencia de pago.</p><span>Consultar cartera →</span></a><a class="ux-home-card" href="#validacion"><small>03 / COBRANZA</small><strong>Verificar un pago recibido</strong><p>Comprueba si corresponde a una deuda y cuánto quedaría pendiente.</p><span>Ir a validación →</span></a><a class="ux-home-card" href="#pagos-n8n"><small>04 / AUTOMATIZACIÓN</small><strong>Explorar situaciones de pago</strong><p>Conoce cómo funcionan las reglas y los agentes de incidencias con datos ficticios.</p><span>Abrir laboratorio →</span></a><a class="ux-home-card" href="#configuracion"><small>05 / CONFIGURACIÓN</small><strong>Conocer los agentes</strong><p>Revisa los modelos de IA, sus límites y sus permisos.</p><span>Ver configuración →</span></a><a class="ux-home-card" href="#arquitectura"><small>06 / SISTEMA</small><strong>Ver cómo funciona</strong><p>Comprende la conexión entre la web, los agentes y la base de datos.</p><span>Ver arquitectura →</span></a></div></section>
 <section class="panel glass-panel" id="asistente">
-            <div class="section-header">
-                <div>
-                    <p class="eyebrow">MÓDULO PRINCIPAL</p>
-                    <h2>Asistente inteligente de cobranzas</h2>
-                    <p>Consulta obligaciones pendientes de una unidad de alquiler en tiempo real.</p>
-                </div>
-                <div class="chip">IA + MCP</div>
-            </div>
+  <div class="section-header"><div><p class="eyebrow">ASISTENTE / LANGGRAPH</p><h2>Asistente inteligente de cobranzas</h2><p>Escribe como hablarías con una persona. Consulta deudas, cargos y pagos registrados.</p></div><div class="chip">Conversación IA</div></div>
+  <div class="chat-top"><span>Consultas de alquileres · Sin registro de pagos</span><button type="button" id="chat-new" class="chat-secondary">+ Nueva conversación</button></div>
+  <div id="messages" class="messages" role="log" aria-live="polite"><div class="message agent">Hola, soy el asistente de AlquiGest AI. Puedo ayudarte a consultar cargos pendientes, revisar cuánto debe una unidad y buscar pagos por referencia.</div></div>
+  <div class="chat-suggestions" aria-label="Ejemplos de consultas"><button type="button" data-chat="Hola, ¿qué puedes hacer?">¿Qué puedes hacer?</button><button type="button" data-chat="Dame el listado de cargos pendientes">Ver cargos pendientes</button><button type="button" data-chat="¿Cuánto debe el DEP-101?">Consultar DEP-101</button><button type="button" data-chat="¿Cómo verifico si un pago ya existe?">Buscar un pago</button></div>
+  <form id="query-form" class="query-form"><div class="input-wrap"><label for="unit">Escribe tu mensaje</label><textarea id="unit" rows="2" maxlength="1500" placeholder="Ej. Dame el listado de cargos pendientes" required></textarea></div><button id="send" type="submit">Enviar mensaje →</button></form>
+  <p id="execution-info" class="execution-info" aria-live="polite"></p><small class="chat-note">La conversación se conserva temporalmente. Los listados consultan hasta 50 cargos. No se registran pagos desde el chat.</small>
+<div class="deep-panel" id="deep-agent-panel">
+  <div class="section-header"><div><p class="eyebrow">ANÁLISIS AVANZADO · DEEP AGENT</p><h2>Analizar cobranzas e incidencias</h2><p>Solicita un informe de varios pasos. El agente consulta información, organiza hallazgos y propone acciones para que tú las revises.</p></div><span class="chip">Revisión humana</span></div>
+  <form id="deep-form"><textarea id="deep-request" required maxlength="1500" rows="3" placeholder="Ej.: Analiza los cargos pendientes del DEP-101 y recomienda cómo priorizar su revisión."></textarea><button id="deep-run" type="submit">Analizar caso</button></form>
+  <p class="deep-note">Usa únicamente datos autorizados. Se revisa un informe, no se autoriza un cobro ni se actualizan saldos.</p>
+  <div id="deep-result" hidden aria-live="polite"><h3 id="deep-state"></h3><div id="deep-report"></div><div id="deep-actions" hidden><p>¿Aceptas las recomendaciones del informe?</p><button type="button" id="deep-approve">Aprobar informe</button><button type="button" id="deep-reject">Rechazar informe</button></div><p id="deep-feedback"></p></div>
+  <div class="deep-observe"><div><strong>Observabilidad · LangSmith</strong><p id="deep-tracing">Comprobando configuración...</p></div><a href="https://smith.langchain.com/" target="_blank" rel="noopener noreferrer">Abrir LangSmith ↗</a></div>
+</div>
 
-            <details class="ux-help"><summary>¿Cómo consulto una deuda?</summary><p>Escribe <strong>DEP-101</strong> (también puedes escribir 101) o el código de una habitación, como HAB-01. El asistente consulta los cargos de esa unidad mediante los agentes y las herramientas MCP. No registra pagos. Para buscar comprobantes, entra a <a href="#operaciones">Cartera y movimientos</a>.</p></details>
-<div id="messages" class="messages">
-                <div class="message agent">
-                    Bienvenido. Ingresa el identificador de una unidad para consultar sus obligaciones pendientes.
-                </div>
-            </div>
-
-            <form id="query-form" class="query-form">
-                <div class="input-wrap">
-                    <label for="unit">Identificador de unidad</label>
-                    <input
-                        id="unit"
-                        placeholder="Ejemplo: DEP-101"
-                        maxlength="40"
-                        pattern="[A-Za-z0-9-]+"
-                        required
-                    >
-                </div>
-                <button id="send" type="submit">
-                    Consultar deuda
-                </button>
-            </form>
-
-            <p id="execution-info" class="execution-info"></p>
-        </section>
+</section>
 
         <section class="panel glass-panel" id="arquitectura">
             <div class="section-header">
