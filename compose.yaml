@@ -1,0 +1,27 @@
+
+services:
+  alquigest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: alquigest-ai:1.0
+    container_name: alquigest-ai
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - ./.env:/app/.env:ro
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3

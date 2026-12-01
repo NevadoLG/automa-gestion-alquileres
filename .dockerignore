@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+venv
+.env
+.env.*
+env*.txt
+__pycache__
+**/__pycache__
+*.pyc
+*.zip
+*.log
+.claude
+.vscode
+.estado
+escalamientos.jsonl
