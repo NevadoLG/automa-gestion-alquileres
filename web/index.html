@@ -76,7 +76,8 @@
             </article>
         </section>
 
-        <section class="panel glass-panel" id="asistente">
+        <section class="panel glass-panel" id="guia-inicio"><div class="section-header"><div><p class="eyebrow">GUÍA DE OPERACIONES</p><h2>¿Qué necesitas hacer?</h2><p>Gestiona cobros y consulta información desde un mismo lugar.</p></div></div><div class="ux-home-grid"><a class="ux-home-card" href="#asistente"><small>01 / CONSULTAS</small><strong>Consultar una deuda</strong><p>Pregunta al asistente por los cargos pendientes de un departamento.</p><span>Abrir asistente →</span></a><a class="ux-home-card" href="#operaciones"><small>02 / CARTERA</small><strong>Encontrar cargos o pagos</strong><p>Busca una unidad para conocer sus deudas o verifica una referencia de pago.</p><span>Consultar cartera →</span></a><a class="ux-home-card" href="#validacion"><small>03 / COBRANZA</small><strong>Verificar un pago recibido</strong><p>Comprueba si corresponde a una deuda y cuánto quedaría pendiente.</p><span>Ir a validación →</span></a><a class="ux-home-card" href="#pagos-n8n"><small>04 / AUTOMATIZACIÓN</small><strong>Explorar situaciones de pago</strong><p>Conoce cómo funcionan las reglas y los agentes de incidencias con datos ficticios.</p><span>Abrir laboratorio →</span></a><a class="ux-home-card" href="#configuracion"><small>05 / CONFIGURACIÓN</small><strong>Conocer los agentes</strong><p>Revisa los modelos de IA, sus límites y sus permisos.</p><span>Ver configuración →</span></a><a class="ux-home-card" href="#arquitectura"><small>06 / SISTEMA</small><strong>Ver cómo funciona</strong><p>Comprende la conexión entre la web, los agentes y la base de datos.</p><span>Ver arquitectura →</span></a></div></section>
+<section class="panel glass-panel" id="asistente">
             <div class="section-header">
                 <div>
                     <p class="eyebrow">MÓDULO PRINCIPAL</p>
@@ -86,7 +87,8 @@
                 <div class="chip">IA + MCP</div>
             </div>
 
-            <div id="messages" class="messages">
+            <details class="ux-help"><summary>¿Cómo consulto una deuda?</summary><p>Escribe <strong>DEP-101</strong> (también puedes escribir 101) o el código de una habitación, como HAB-01. El asistente consulta los cargos de esa unidad mediante los agentes y las herramientas MCP. No registra pagos. Para buscar comprobantes, entra a <a href="#operaciones">Cartera y movimientos</a>.</p></details>
+<div id="messages" class="messages">
                 <div class="message agent">
                     Bienvenido. Ingresa el identificador de una unidad para consultar sus obligaciones pendientes.
                 </div>
@@ -143,54 +145,54 @@
         <section class="panel glass-panel n8n-panel" id="pagos-n8n">
             <div class="section-header"><div><p class="eyebrow">AUTOMATIZACIÓN · N8N</p>
                 <h2>Laboratorio de automatización</h2>
-                <p>Ejecuta los workflows E2 y E3 desde AlquiGest AI.</p></div>
-                <div class="chip">DEMO · SIN ESCRITURAS</div></div>
-            <div class="n8n-modules">
-                <article><small>01 / RPA</small><h3>E2 · Validar pago</h3>
-                    <p>Contrato, normalización, idempotencia y validación del cargo.</p>
-                    <button type="button" data-flujo="e2">Ejecutar E2 →</button></article>
-                <article><small>02 / AGENTES IA</small><h3>E3 · Gestionar incidencia</h3>
-                    <p>Reglas de pago y, ante inconsistencias, análisis con Gemini.</p>
-                    <button type="button" data-flujo="e3">Ejecutar E3 →</button></article>
-            </div>
-            <label for="n8n-scenario">Escenario de demostración</label>
+                <p>Explora cómo se valida un pago y cómo se resuelven sus inconsistencias sin afectar los registros reales.</p></div>
+                <div class="chip">Práctica segura</div></div>
+            <details class="ux-help" open><summary>¿Qué puedo hacer aquí?</summary><ol><li>Elige una situación de pago en el selector.</li><li>Usa la validación automática para aplicar reglas de negocio o el análisis inteligente para tratar inconsistencias.</li><li>Lee la decisión y el motivo. Los detalles técnicos están disponibles si los necesitas.</li></ol><p>Sirve para conocer el comportamiento de las automatizaciones con datos ficticios. Los resultados no registran pagos ni modifican Supabase.</p></details>            <label for="n8n-scenario">Situación de pago</label>
             <select id="n8n-scenario">
                 <option value="incidencia">Incidencia: unidad no coincide</option>
-                <option value="completo">Pago completo simulado · S/ 650</option>
-                <option value="parcial">Pago parcial simulado · S/ 100</option>
-                <option value="duplicado">Pago duplicado simulado</option>
-            </select>
-            <p class="n8n-note">Las copias DEMO utilizan datos ficticios. No modifican Supabase. El asistente de consultas mantiene su conexión original.</p>
-            <div id="n8n-meta" aria-live="polite">Selecciona un escenario y ejecuta un workflow.</div>
-            <pre id="n8n-result" aria-live="polite">Sin ejecuciones en esta sesión.</pre>
+                <option value="completo">Pago completo · S/ 650</option>
+                <option value="parcial">Pago parcial · S/ 100</option>
+                <option value="duplicado">Pago repetido</option>
+            </select><div id="n8n-explain" class="ux-explain" aria-live="polite"></div>
+<div class="n8n-modules">
+                <article><small>01 / REGLAS DE NEGOCIO</small><h3>Validación automática · E2</h3>
+                    <p>Comprueba si el pago cumple las reglas, coincide con la deuda y no está repetido.</p>
+                    <button type="button" data-flujo="e2">Validar situación</button></article>
+                <article><small>02 / ANÁLISIS INTELIGENTE</small><h3>Gestión de incidencias · E3</h3>
+                    <p>Aplica las reglas y, si encuentra inconsistencias, puede recurrir a Gemini para recomendar una acción.</p>
+                    <button type="button" data-flujo="e3">Analizar situación</button></article>
+            </div>
+            <p class="n8n-note">Datos ficticios para práctica. No se modifican registros.</p>
+            <div id="n8n-meta" aria-live="polite">Elige una situación y una de las dos acciones.</div>
+            <div id="n8n-result" class="ux-result" aria-live="polite">Aquí aparecerá la decisión explicada.</div><details class="ux-tech"><summary>Ver respuesta técnica (JSON)</summary><pre id="n8n-raw">Sin ejecuciones.</pre></details>
         </section>
 
         <section class="panel glass-panel work-panel" id="operaciones">
-  <div class="section-header"><div><p class="eyebrow">OPERACIONES / SUPABASE</p><h2>Cartera y movimientos</h2><p>Consulta los registros de la base de datos configurada.</p></div><div class="chip">Solo lectura</div></div>
-  <div class="ops-grid">
-    <article class="ops-card"><h3>Cargos pendientes</h3><form id="ops-cargos"><input name="unidad" aria-label="Unidad" placeholder="Unidad (DEP-101)" pattern="[A-Za-z0-9-]+" maxlength="40" required><button>Consultar</button></form></article>
-    <article class="ops-card"><h3>Buscar pago por referencia</h3><form id="ops-pagos"><input name="referencia" aria-label="Referencia de pago" placeholder="Referencia de operación" maxlength="80" required><button>Buscar</button></form></article>
+  <div class="section-header"><div><p class="eyebrow">OPERACIONES / SUPABASE</p><h2>Cartera y movimientos</h2><p>Consulta lo que debe un departamento y encuentra pagos que ya se registraron.</p></div><div class="chip">Solo lectura</div></div>
+  <details class="ux-help" open><summary>¿Para qué sirve esta sección?</summary><ol><li>En ¿Cuánto debe una unidad? escribe el código de la unidad (por ejemplo, DEP-101 o 101).</li><li>Verás cuánto debe, el concepto y el vencimiento. Pulsa <strong>Validar pago</strong> en una fila para llevar sus datos al formulario.</li><li>Si quieres comprobar un pago anterior, usa la referencia del comprobante (el número de operación, no el monto).</li></ol><p>Solo consulta información; no registra pagos.</p></details><div class="ops-grid">
+    <article class="ops-card"><h3>¿Cuánto debe una unidad?</h3><p class="ux-example">Ejemplo: <code>DEP-101</code> o <code>101</code>.</p><form id="ops-cargos"><input name="unidad" aria-label="Unidad" placeholder="Unidad (DEP-101)" pattern="[A-Za-z0-9-]+" maxlength="40" required><button>Consultar</button></form></article>
+    <article class="ops-card"><h3>¿Ya se registró este pago?</h3><p class="ux-example">Introduce la referencia exacta del comprobante.</p><form id="ops-pagos"><input name="referencia" aria-label="Referencia de pago" placeholder="Referencia de operación" maxlength="80" required><button>Buscar</button></form></article>
   </div>
   <div id="ops-summary" class="ops-summary" aria-live="polite">Selecciona una unidad o busca una referencia.</div><div id="ops-table" class="ops-table"></div>
 </section>
 <section class="panel glass-panel work-panel" id="validacion">
-  <div class="section-header"><div><p class="eyebrow">CONTROL DE COBRANZA</p><h2>Validar un pago</h2><p>Contrasta los datos ingresados con el cargo real y verifica duplicados. No registra el pago.</p></div><div class="chip">Prevalidación</div></div>
-  <form id="ops-validar" class="payment-grid">
-    <label>Código de cargo<input name="cargo_id" maxlength="80" required placeholder="ALQ-202609-DEP-101"></label>
-    <label>Unidad<input name="unidad_id" maxlength="40" required placeholder="DEP-101"></label>
-    <label>Concepto<select name="concepto"><option>alquiler</option><option>agua</option><option>luz</option><option>garantia</option><option>ajuste</option></select></label>
-    <label>Periodo<input name="periodo" type="month" required></label>
-    <label>Monto (S/)<input name="monto_pagado" type="number" min="0.01" step="0.01" required></label>
-    <label>Medio<select name="medio_pago"><option>yape</option><option>plin</option><option>banco</option><option>efectivo</option><option>otro</option></select></label>
-    <label>Referencia<input name="referencia_pago" maxlength="80" required></label>
-    <label>Fecha del pago<input name="fecha_pago" type="date" required></label>
+  <div class="section-header"><div><p class="eyebrow">CONTROL DE COBRANZA</p><h2>Validar un pago</h2><p>Comprueba si un pago coincide con una deuda existente, antes de registrarlo.</p></div><div class="chip">Prevalidación</div></div>
+  <details class="ux-help" open><summary>¿Cómo verifico un pago?</summary><ol><li>En <a href="#operaciones">Cartera y movimientos</a>, busca una unidad y selecciona su cargo. Los datos se completarán automáticamente.</li><li>Introduce el monto efectivamente pagado, medio, fecha y referencia del comprobante.</li><li>Verifica el pago. El sistema comprueba duplicados y calcula cuánto quedaría pendiente.</li></ol><p>Es una prevalidación: no registra el pago ni cambia el saldo. La fecha no puede ser futura.</p></details><form id="ops-validar" class="payment-grid">
+    <label>Código de cargo <span class="ux-fieldhint">Identificador de la deuda, no del recibo.</span><input name="cargo_id" maxlength="80" required placeholder="ALQ-202609-DEP-101"></label>
+    <label>Unidad <span class="ux-fieldhint">Departamento o habitación.</span><input name="unidad_id" maxlength="40" required placeholder="DEP-101"></label>
+    <label>Concepto <span class="ux-fieldhint">Servicio que se está pagando.</span><select name="concepto"><option>alquiler</option><option>agua</option><option>luz</option><option>garantia</option><option>ajuste</option></select></label>
+    <label>Periodo <span class="ux-fieldhint">Mes al que corresponde la deuda.</span><input name="periodo" type="month" required></label>
+    <label>Monto (S/) <span class="ux-fieldhint">Importe recibido, puede ser parcial.</span><input name="monto_pagado" type="number" min="0.01" step="0.01" required></label>
+    <label>Medio <span class="ux-fieldhint">Cómo se hizo el pago.</span><select name="medio_pago"><option>yape</option><option>plin</option><option>banco</option><option>efectivo</option><option>otro</option></select></label>
+    <label>Referencia <span class="ux-fieldhint">Número de operación del comprobante.</span><input name="referencia_pago" maxlength="80" required></label>
+    <label>Fecha del pago <span class="ux-fieldhint">Día en que se recibió el dinero.</span><input name="fecha_pago" type="date" required></label>
     <button>Verificar pago</button>
   </form>
   <div id="ops-validation" class="ops-summary" aria-live="polite">Resultado de validación pendiente.</div>
 </section>
 <section class="panel glass-panel work-panel" id="configuracion">
   <div class="section-header"><div><p class="eyebrow">AGENT RUNTIME / LLM</p><h2>Configuración de agentes</h2><p>Valores efectivos del backend. No se muestran claves privadas.</p></div><button id="ops-refresh" type="button">Actualizar</button></div>
-  <div id="ops-config" class="config-grid" aria-live="polite"></div><div id="ops-agents" class="ops-grid"></div>
+  <details class="ux-help"><summary>¿Qué significa la configuración de agentes?</summary><p>El modelo interpreta solicitudes; el respaldo se usa si corresponde ante fallos. Los límites controlan llamadas, herramientas y duración. Los permisos determinan qué puede consultar o preparar cada agente. Este panel solo muestra configuración.</p></details><div id="ops-config" class="config-grid" aria-live="polite"></div><div id="ops-agents" class="ops-grid"></div>
   <p class="n8n-note">La configuración se versiona en Git. Los modelos se eligen en .env; los límites y permisos se aplican en el backend. Gemini 3.x puede ignorar la temperatura solicitada. El respaldo configurado no implica que se haya utilizado en una ejecución.</p>
 </section>
 
